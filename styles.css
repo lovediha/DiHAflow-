@@ -1,0 +1,121 @@
+/* Import VT323 */
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'VT323', monospace;
+  color: #f2f2f2;
+}
+
+/* Background video */
+#bg-video {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* full video visible */
+  transform: translate(-50%, -50%);
+  filter: grayscale(100%);
+  z-index: -1;
+}
+
+/* Overlay */
+.overlay {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Heading */
+h1 {
+  font-size: 3rem;
+  font-weight: 400;       /* thin letters */
+  letter-spacing: 0.02em; /* adjust spacing */
+  margin-bottom: 0.5rem;
+}
+
+h1 .blue-letter {
+  color: #1E90FF;         /* blue lowercase "i" */
+  display: inline;
+}
+
+/* Subtitle */
+p {
+  opacity: 0.8;
+  margin-bottom: 2rem;
+}
+
+/* Audio player */
+audio {
+  width: 300px;
+  outline: none;
+  border-radius: 10px;
+  background: rgba(0,0,0,0.2);
+}
+
+/* Blue round buttons for WebKit browsers */
+audio::-webkit-media-controls-play-button,
+audio::-webkit-media-controls-volume-slider {
+  background-color: #1E90FF; /* match the blue "i" */
+  border-radius: 50%;
+}
+/* Fade-in animation */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Apply to overlay content */
+.overlay h1,
+.overlay p,
+.overlay audio {
+  opacity: 0;              /* start hidden */
+  animation: fadeInUp 1.5s ease forwards; /* fade in */
+}
+
+.overlay h1 {
+  animation-delay: 0.3s;   /* heading comes first */
+}
+
+.overlay p {
+  animation-delay: 0.8s;   /* subtitle comes next */
+}
+
+.overlay audio {
+  animation-delay: 1.3s;   /* audio fades in last */
+}
+/* Slow zoom animation for background video */
+@keyframes zoomVideo {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.02);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+#bg-video {
+  animation: zoomVideo 20s ease-in-out infinite;
+}
